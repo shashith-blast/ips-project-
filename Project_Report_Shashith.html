@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Report: WetGuard, Smart Wet Floor Detection and Alert System</title>
+<style>
+body{margin:0;background:#e9edf1;font-family:Calibri,"Segoe UI",Arial,sans-serif;color:#111;line-height:1.5;font-size:16px}
+.page{max-width:794px;margin:24px auto;background:#fff;padding:72px 72px 80px;box-shadow:0 2px 14px rgba(0,0,0,.15);box-sizing:border-box}
+p{margin:0 0 10px}
+.cover{font-size:20px;letter-spacing:1px}
+hr{border:0;border-top:1.5px solid #a0a0a0;margin:18px 0}
+ul,ol{margin:0 0 12px;padding-left:34px}li{margin:0 0 4px}
+table{border-collapse:collapse;margin:6px 0 14px;max-width:100%}
+th,td{border:1px solid #333;padding:6px 12px;text-align:left;vertical-align:middle}
+a{color:#0563c1;word-break:break-all}
+@media (max-width:820px){.page{margin:0;padding:28px 20px;box-shadow:none}table{display:block;overflow-x:auto}}
+@media print{body{background:#fff}.page{margin:0;padding:0;box-shadow:none;max-width:none}.pb{break-before:page}table,tr{break-inside:avoid}@page{size:A4;margin:25mm}}
+</style>
+</head>
+<body>
+<div class="page">
+<p class="cover"><strong>PROJECT REPORT</strong></p>
+<p><strong>WetGuard – Smart Wet Floor Detection and Alert System</strong></p>
+<p><strong>A Python-Based Application for Detecting Water Leakage and Preventing Slip Hazards</strong></p>
+<p><strong>Submitted by:</strong><br />
+Shashith.M</p>
+<p>26BTRCF047</p>
+<p><strong>Department:</strong> CSE with CTIS</p>
+<p><strong>Institution:</strong> JAIN (Deemed-to-be University)<br />
+Faculty of Engineering and Technology</p>
+<p><strong>Academic Year:</strong> 2026–2027</p>
+<hr><p><strong>1. ABSTRACT</strong></p>
+<p>WetGuard – Smart Wet Floor Detection and Alert System is a software-based monitoring application designed to detect water on the floor and warn people before it causes slips and falls.</p>
+<p>The project addresses a real incident in the Faculty of Engineering and Technology (FET) block, where water was observed on the floor near the auditorium on the second floor. The floor was wet and slippery, and students were still walking through the area.</p>
+<p>The system monitors three zones near the auditorium: the entrance, the corridor, and the area near the stairs. Moisture readings from each zone are checked every second and classified as Dry, Wet, or Critical. Each status triggers a matching alert and recommended action, and every event is saved in an incident log.</p>
+<p>The application is developed in Python with a Tkinter graphical interface. The sensor readings are simulated so that the detection logic can be tested and demonstrated without hardware. A web-based dashboard version using HTML, CSS, and JavaScript is also available.</p>
+<p>The main objective of WetGuard is to detect floor moisture early, alert staff instantly, and keep a record of every incident so that the hazard is removed quickly.</p>
+<p><strong>2. INTRODUCTION</strong></p>
+<p>Safety in educational buildings depends on keeping walking areas clear and dry. Wet floors are one of the most common causes of slips and falls in corridors and entrances.</p>
+<p>Water can reach the floor through leaking pipes, air-conditioning drainage, rain brought in from outside, or spilled drinks. In busy places such as auditorium corridors, a small puddle can become a hazard within minutes.</p>
+<p>At present, such spills are usually noticed and reported by people. The hazard is removed only after the report reaches the maintenance staff.</p>
+<p>WetGuard is developed to automate this process. It continuously monitors moisture levels in selected zones, raises an alert as soon as the floor becomes wet, and tells staff what action to take.</p>
+<p>Because the first version uses simulated sensors, the project demonstrates the complete detect, alert, log, and resolve cycle and can later be connected to real moisture sensors.</p>
+<p><strong>3. PROBLEM STATEMENT</strong></p>
+<p>Water was observed on the floor near the auditorium on the second floor of the F (FET) block. The floor was wet and slippery, and students were walking through the area.</p>
+<p>This created a risk of slipping, falling, and injury, especially during crowded periods.</p>
+<p>There was no automatic way to detect the water or to warn people and maintenance staff. The spill was identified only when someone noticed it.</p>
+<p>Therefore, a simple monitoring system is proposed that detects floor moisture, raises an immediate alert, suggests the required safety action, and records the incident.</p>
+<p><strong>4. OBJECTIVES</strong></p>
+<p>The main objectives of the project are:</p>
+<ol type="1">
+<li><p>To develop a system that detects water or moisture on the floor.</p></li>
+<li><p>To monitor multiple locations near the auditorium at the same time.</p></li>
+<li><p>To classify the floor condition as Dry, Wet, or Critical.</p></li>
+<li><p>To raise an immediate visual alert when the floor becomes unsafe.</p></li>
+<li><p>To suggest a suitable action, such as placing a wet floor sign or barricading the area.</p></li>
+<li><p>To record every incident with time, location, and moisture level.</p></li>
+<li><p>To confirm when the leak is fixed and the floor is dry again.</p></li>
+<li><p>To provide a simple and user-friendly dashboard.</p></li>
+<li><p>To design the system so that real sensors can be connected later.</p></li>
+</ol>
+<p class="pb"><strong>5. TECHNOLOGIES USED</strong></p>
+<table>
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 59%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Technology</strong></th>
+<th><strong>Purpose</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Python</td>
+<td>Core programming language</td>
+</tr>
+<tr class="even">
+<td>Tkinter</td>
+<td>Graphical user interface of the desktop application</td>
+</tr>
+<tr class="odd">
+<td>random module</td>
+<td>Simulation of moisture sensor readings and leaks</td>
+</tr>
+<tr class="even">
+<td>csv module</td>
+<td>Storage of the incident log</td>
+</tr>
+<tr class="odd">
+<td>datetime module</td>
+<td>Time stamps for incidents</td>
+</tr>
+<tr class="even">
+<td>HTML, CSS, JavaScript</td>
+<td>Web-based dashboard version</td>
+</tr>
+<tr class="odd">
+<td>VS Code</td>
+<td>Development environment</td>
+</tr>
+<tr class="even">
+<td>ESP32 with moisture sensor</td>
+<td>Proposed hardware for future implementation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>6. SYSTEM REQUIREMENTS</strong></p>
+<p><strong>Hardware Requirements</strong></p>
+<ul>
+<li><p>Computer or laptop</p></li>
+<li><p>Minimum 4 GB RAM recommended</p></li>
+<li><p>Modern processor</p></li>
+<li><p>Display screen for the dashboard</p></li>
+<li><p>ESP32 board and moisture sensors (for future real deployment)</p></li>
+</ul>
+<p><strong>Software Requirements</strong></p>
+<ul>
+<li><p>Windows, Linux, or macOS</p></li>
+<li><p>Python 3.11 or newer</p></li>
+<li><p>Visual Studio Code</p></li>
+<li><p>Tkinter library (included with Python)</p></li>
+<li><p>Web browser (for the web dashboard)</p></li>
+<li><p>No additional libraries required</p></li>
+</ul>
+<p><strong>7. SYSTEM ARCHITECTURE</strong></p>
+<p>WetGuard follows a simple sensor, processing, and output architecture.</p>
+<p>Moisture sensors placed at selected zones near the auditorium send readings to the monitoring program. In the current version, these readings are simulated by software.</p>
+<p>The monitoring engine reads every sensor once per second and classifies the reading using two thresholds.</p>
+<p>Based on the classification, the alert module updates the dashboard and displays the recommended action.</p>
+<p>Every alert and resolution is written to the incident log so that a history of events is available.</p>
+<p><strong>Architecture Components</strong></p>
+<p><strong>1. Sensor Layer:</strong> Three moisture sensors (simulated) placed at the auditorium entrance, the auditorium corridor, and near the stairs.</p>
+<p><strong>2. Monitoring Engine:</strong> Reads the sensors every second and classifies each reading as Dry, Wet, or Critical.</p>
+<p><strong>3. Alert Module:</strong> Changes the status colour, shows the banner message, and displays the recommended action.</p>
+<p><strong>4. Incident Log:</strong> Stores the time, location, moisture level, status, and action of every event in a CSV file.</p>
+<p><strong>5. User Interface:</strong> A dashboard showing zone cards, statistics, controls, and the incident table.</p>
+<p><strong>8. MODULE DESCRIPTION</strong></p>
+<p><strong>8.1 Sensor Simulation Module</strong></p>
+<p>This module produces moisture readings between 0 and 100 percent for each of the three zones.</p>
+<p>In normal conditions the reading stays low and slowly decreases. When a leak starts, the reading rises quickly at every cycle.</p>
+<p>A leak can start randomly, or the user can start one with the Simulate Leak button. The Fix Leak button stops the leak, and the floor gradually dries.</p>
+<p><strong>8.2 Moisture Classification Module</strong></p>
+<p>This module compares each reading with two thresholds:</p>
+<ul>
+<li><p>Dry – moisture below 40 percent; the floor is safe.</p></li>
+<li><p>Wet – moisture from 40 to 69 percent; the floor is damp and a caution sign is needed.</p></li>
+<li><p>Critical – moisture of 70 percent or more; the floor is dangerous and must be barricaded.</p></li>
+</ul>
+<p>The classification rule is:</p>
+<p><strong>Status = CRITICAL if Moisture ≥ 70; WET if Moisture ≥ 40; otherwise DRY</strong></p>
+<p>The threshold values can be changed in the program configuration.</p>
+<p><strong>8.3 Alert Module</strong></p>
+<p>When a zone changes from Dry to Wet or Critical, an alert is raised once for that event.</p>
+<p>A Wet alert recommends placing a wet floor sign and notifying housekeeping. A Critical alert recommends barricading the area, placing a wet floor sign, and calling maintenance immediately.</p>
+<p>The dashboard shows a coloured banner: green for safe, amber for wet, and flashing red for critical.</p>
+<p><strong>8.4 Incident Logging Module</strong></p>
+<p>This module stores each alert and resolution in a CSV file named incident_log.csv.</p>
+<p>Each record contains the time, location, moisture level, status, and action taken.</p>
+<p>The log is also displayed as a table inside the application.</p>
+<p><strong>8.5 Dashboard Module</strong></p>
+<p>The dashboard displays one card for each zone with the moisture percentage, a progress bar, and a status label.</p>
+<p>It also shows the total number of incidents, the number of affected zones, and the average moisture.</p>
+<p>The controls include Simulate Leak, Fix Leak, Pause or Resume, and an Auto Maintenance option that fixes critical leaks automatically after a short delay.</p>
+<p><strong>9. WORKING OF THE PROJECT</strong></p>
+<p>The working process of WetGuard can be explained in the following steps:</p>
+<ol type="1">
+<li><p>The program starts and creates the incident log file if it does not exist.</p></li>
+<li><p>The dashboard shows all three zones in the Dry state.</p></li>
+<li><p>Every second, the sensor module generates a new moisture reading for each zone.</p></li>
+<li><p>The classification module compares the reading with the Wet and Critical thresholds.</p></li>
+<li><p>If a zone becomes Wet or Critical, an alert is raised and the banner changes colour.</p></li>
+<li><p>The recommended action is displayed and the event is written to the incident log.</p></li>
+<li><p>Maintenance, or the Fix Leak button, stops the leak.</p></li>
+<li><p>The floor dries and the moisture falls below the Wet threshold.</p></li>
+<li><p>The system records a Resolved entry and resets the zone to Dry.</p></li>
+<li><p>The user can review all events in the incident log table.</p></li>
+</ol>
+<p><strong>10. DATABASE DESIGN</strong></p>
+<p>The system maintains a record of previous incidents. Instead of a database server, a simple CSV file is used because the data is small and can be opened easily in a spreadsheet.</p>
+<p>The incident log contains the following fields:</p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 69%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Field</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Time</td>
+<td>Date and time of the event</td>
+</tr>
+<tr class="even">
+<td>Location</td>
+<td>Zone where the event occurred</td>
+</tr>
+<tr class="odd">
+<td>Moisture %</td>
+<td>Moisture reading at that moment</td>
+</tr>
+<tr class="even">
+<td>Status</td>
+<td>Wet, Critical, or Resolved</td>
+</tr>
+<tr class="odd">
+<td>Action</td>
+<td>Action taken or recommended</td>
+</tr>
+</tbody>
+</table>
+<p>The stored records can be used to find zones that leak often and the time of day when problems occur.</p>
+<p><strong>11. TESTING</strong></p>
+<p>The application should be tested to verify that its features work correctly.</p>
+<table>
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 59%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Test Case</strong></th>
+<th><strong>Expected Result</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Start the application</td>
+<td>Dashboard opens with all zones Dry</td>
+</tr>
+<tr class="even">
+<td>Normal readings</td>
+<td>Moisture stays below 40 and status remains Dry</td>
+</tr>
+<tr class="odd">
+<td>Simulate leak</td>
+<td>Moisture of the selected zone starts rising</td>
+</tr>
+<tr class="even">
+<td>Moisture reaches 40</td>
+<td>Status changes to Wet and an amber alert is shown</td>
+</tr>
+<tr class="odd">
+<td>Moisture reaches 70</td>
+<td>Status changes to Critical and a flashing red banner is shown</td>
+</tr>
+<tr class="even">
+<td>Alert action</td>
+<td>Correct recommended action is displayed</td>
+</tr>
+<tr class="odd">
+<td>Log entry</td>
+<td>Alert is written to incident_log.csv</td>
+</tr>
+<tr class="even">
+<td>Fix leak</td>
+<td>Moisture falls and the zone returns to Dry</td>
+</tr>
+<tr class="odd">
+<td>Resolved entry</td>
+<td>A Resolved record is added to the log</td>
+</tr>
+<tr class="even">
+<td>Pause and resume</td>
+<td>Readings stop and continue correctly</td>
+</tr>
+</tbody>
+</table>
+<p>The threshold comparison must also be checked at the boundary values 39, 40, 69, and 70 to confirm correct classification.</p>
+<p><strong>12. ADVANTAGES</strong></p>
+<ul>
+<li><p>Simple and user-friendly interface.</p></li>
+<li><p>Detects floor moisture automatically.</p></li>
+<li><p>Monitors several zones at the same time.</p></li>
+<li><p>Gives clear, colour-coded alerts.</p></li>
+<li><p>Suggests the action to be taken.</p></li>
+<li><p>Maintains a record of every incident.</p></li>
+<li><p>Works without special hardware in the simulated version.</p></li>
+<li><p>Can be extended with real sensors.</p></li>
+</ul>
+<p><strong>13. LIMITATIONS</strong></p>
+<ul>
+<li><p>Sensor readings are simulated and not measured from a real floor.</p></li>
+<li><p>The thresholds are not yet calibrated with real sensor data.</p></li>
+<li><p>Alerts appear only on the dashboard screen and are not sent to phones.</p></li>
+<li><p>The system runs on a single computer.</p></li>
+<li><p>Real sensors may treat mopping or cleaning as a leak.</p></li>
+<li><p>Installing sensors in the building requires hardware and permission from the college.</p></li>
+</ul>
+<p><strong>14. FUTURE SCOPE</strong></p>
+<p>The project can be improved by adding:</p>
+<ol type="1">
+<li><p>Real moisture sensors connected through an ESP32 board.</p></li>
+<li><p>SMS, email, or Telegram alerts to maintenance staff.</p></li>
+<li><p>A hosted web dashboard accessible from mobile phones.</p></li>
+<li><p>Calibration of thresholds using real sensor data.</p></li>
+<li><p>More zones, floors, and blocks.</p></li>
+<li><p>Charts of moisture trends and leak frequency from the incident log.</p></li>
+<li><p>Prediction of leak-prone locations using logged data.</p></li>
+<li><p>A buzzer or LED warning near the affected area.</p></li>
+</ol>
+<p><strong>15. CONCLUSION</strong></p>
+<p>WetGuard – Smart Wet Floor Detection and Alert System is a software application developed to reduce the risk of slipping on wet floors in the FET block.</p>
+<p>The project combines Python, a Tkinter interface, and CSV logging to provide moisture monitoring, graded alerts, and an incident history.</p>
+<p>It detects a wet floor within one second of the reading, shows the recommended action, and records when the problem is resolved.</p>
+<p>The project also demonstrates the practical use of programming, event-driven interface design, file handling, and sensor-based system thinking.</p>
+<p>Overall, WetGuard serves as a useful foundation for a real IoT-based floor safety system that can be built with ESP32 and moisture sensors in the future.</p>
+<p><strong>16. REFERENCES</strong></p>
+<ol type="1">
+<li><p>Python Official Documentation – <a href="https://docs.python.org/">https://docs.python.org/</a></p></li>
+<li><p>Tkinter Documentation – <a href="https://docs.python.org/3/library/tkinter.html">https://docs.python.org/3/library/tkinter.html</a></p></li>
+<li><p>MDN Web Docs – <a href="https://developer.mozilla.org/">https://developer.mozilla.org/</a></p></li>
+<li><p>Python csv Module Documentation – <a href="https://docs.python.org/3/library/csv.html">https://docs.python.org/3/library/csv.html</a></p></li>
+<li><p>ESP32 Documentation (Espressif) – <a href="https://docs.espressif.com/projects/esp-idf/en/latest/esp32/">https://docs.espressif.com/projects/esp-idf/en/latest/esp32/</a></p></li>
+</ol>
+<hr><p><strong>END OF PROJECT REPORT</strong></p>
+
+</div>
+</body>
+</html>
